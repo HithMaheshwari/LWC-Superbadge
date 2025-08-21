@@ -1,0 +1,38 @@
+<template>
+    <lightning-layout multiple-rows>
+        <!-- 1st Layout Item -->
+        <lightning-layout-item size="12">
+            <lightning-card title="Find a boat">
+                <div slot="actions">
+                    <lightning-button 
+                        label="New Boat" 
+                        title="Non-primary action" 
+                        onclick={createNewBoat}>
+                    </lightning-button>
+                </div>
+                
+                <div class="slds-grid slds-align_absolute-center">
+                    <c-boat-search-form
+                    onsearch = {searchBoats}
+                    ></c-boat-search-form>
+                </div>
+            </lightning-card>
+        </lightning-layout-item>
+
+        <!-- 2nd Layout Item -->
+        <lightning-layout-item size="12" class="slds-p-top_small slds-is-relative">
+            <!-- Spinner goes here -->
+            <template lwc:if={isloading}>
+                 <lightning-spinner 
+                   alternative-text="Loading" 
+                   variant="brand"
+                 ></lightning-spinner>
+            </template>
+            <!-- boatSearchResults goes here -->
+             <c-boat-search-results onloading={handleLoading} ondoneloading={handleDoneLoading}></c-boat-search-results>
+            <!-- onloading={handleLoading} ondoneloading={handleDoneLoading} -->
+          </lightning-layout-item>
+      
+    </lightning-layout>
+
+</template>
